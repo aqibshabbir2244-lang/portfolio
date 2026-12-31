@@ -1,102 +1,166 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>Muhammad Aqib - Portfolio</title>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aqib Shabbir - Portfolio</title>
 <style>
-*{box-sizing:border-box;scroll-behavior:smooth}
-body{font-family:Arial;background:#0f172a;color:white;text-align:center;margin:0;padding:0;overflow-x:hidden}
-header{background:linear-gradient(135deg,#2563eb,#7c3aed,#db2777);padding:40px 15px 30px}
-.profile-pic{width:150px;height:150px;border-radius:50%;border:5px solid white;object-fit:cover;box-shadow:0 10px 30px rgba(0,0,0,.4);animation:pop 1s}
-@keyframes pop{0%{transform:scale(0) rotate(-20deg);opacity:0}100%{transform:scale(1) rotate(0);opacity:1}}
-.pencil{font-size:38px;display:inline-block;animation:pencilMove 2.5s forwards}
-@keyframes pencilMove{0%{transform:translate(-120px,20px);opacity:0}20%{opacity:1}80%{transform:translate(120px,-10px) rotate(20deg)}100%{transform:translate(130px,-30px);opacity:0}}
-.name-draw{font-size:36px;font-weight:bold;stroke:#fff;fill:none;stroke-width:1.5;stroke-dasharray:300;stroke-dashoffset:300;animation:draw 2.5s forwards .3s}
-@keyframes draw{to{stroke-dashoffset:0;fill:white}}
-.box{background:white;color:#111;margin:16px;border-radius:22px;padding:22px;text-align:left;box-shadow:0 10px 25px rgba(0,0,0,.3);opacity:0;transform:translateY(50px);transition:all .7s ease}
-.box.show{opacity:1;transform:translateY(0)}
-.box h2{color:#2563eb;margin-top:0}
-a.btn{display:block;background:#25D366;color:white;padding:14px;border-radius:12px;text-decoration:none;font-weight:bold;margin:8px 0;text-align:center}
-a.btn2{background:linear-gradient(45deg,#f58529,#dd2a7b,#8134af)}
-a.btn3{background:#EA4335}
-input{width:100%;padding:14px;font-size:22px;margin-bottom:10px;border:2px solid #ddd;border-radius:12px;text-align:right}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#0f172a;color:white}
+nav{background:#1e293b;padding:15px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100}
+nav h2{color:#38bdf8}
+nav button{background:none;border:none;color:white;font-size:16px;margin-left:15px;cursor:pointer;font-weight:bold}
+nav button.active{color:#38bdf8;border-bottom:2px solid #38bdf8}
+.page{display:none;padding:30px 20px;max-width:900px;margin:auto}
+.page.active{display:block}
+.hero{text-align:center;padding:40px 10px}
+.hero img{width:160px;height:160px;object-fit:cover;border-radius:50%;border:4px solid #38bdf8}
+.hero h1{font-size:38px;margin:15px 0 5px}
+.hero h1 span{color:#38bdf8}
+.hero p{color:#cbd5e1;line-height:1.6}
+.btn{background:#38bdf8;color:#0f172a;padding:12px 22px;border:none;border-radius:8px;font-weight:bold;margin-top:20px;cursor:pointer;font-size:16px}
+.card{background:#1e293b;padding:22px;border-radius:14px;margin:18px 0}
+.card h3{color:#38bdf8;margin-bottom:10px}
+.card p,.card li{color:#cbd5e1;line-height:1.7}
+.card ul{padding-left:20px}
+.skills{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.skills span{background:#0f172a;border:1px solid #38bdf8;padding:8px 14px;border-radius:20px;font-size:14px}
+.game-box{background:#0f172a;padding:20px;border-radius:12px;margin-top:15px;text-align:center}
+input{width:100%;padding:12px;margin:8px 0;border-radius:8px;border:none;font-size:18px;text-align:center}
 .calc-btns{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.calc-btns button{padding:16px;font-size:20px;border:none;border-radius:12px;background:#e2e8f0;font-weight:bold}
-.calc-btns button.eq{background:#2563eb;color:white;grid-column:span 4}
-.game{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:300px;margin:auto}
-.game button{height:80px;font-size:35px;font-weight:bold;background:#f1f5f9;border:2px solid #2563eb;border-radius:12px}
-#goalArea{background:linear-gradient(#22c55e,#16a34a);height:230px;border-radius:16px;position:relative;overflow:hidden;border:4px solid white}
-#keeper{position:absolute;top:10px;left:45%;font-size:52px;transition:.25s}
-#ball{position:absolute;bottom:10px;left:45%;font-size:48px}
-button:active{transform:scale(.94)}
-.big-btn{padding:12px 22px;border:none;border-radius:12px;color:white;font-weight:bold;font-size:16px}
+.calc-btns button{padding:14px;font-size:18px;border:none;border-radius:8px;background:#1e293b;color:white;cursor:pointer}
+.calc-btns button.equal{background:#38bdf8;color:black;font-weight:bold}
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:300px;margin:15px auto}
+.board button{height:80px;font-size:32px;font-weight:bold;border:none;border-radius:10px;background:white;cursor:pointer}
+footer{text-align:center;padding:20px;color:#94a3b8}
 </style>
 </head>
 <body>
-<header>
-<img src="aqib.jpg" class="profile-pic">
-<div class="pencil">✏️</div>
-<svg width="300" height="50" viewBox="0 0 300 50"><text x="10" y="38" class="name-draw">Muhammad Aqib</text></svg>
-<p>BS Artificial Intelligence Student | Islamia University Bahawalpur</p>
-<p>📍 Rahim Yar Khan, Pakistan</p>
-</header>
-<div class="box">
-<h2>📞 Contact Me</h2>
-<p><b>Gmail:</b> aqibandaqib2005@gmail.com</p>
-<p><b>Phone / WhatsApp:</b> 03095212295</p>
-<p><b>Instagram:</b> m.aqib_102</p>
-<a class="btn" href="https://wa.me/923095212295" onclick="vib()">WhatsApp پر میسج کرو</a>
-<a class="btn btn2" href="https://instagram.com/m.aqib_102" onclick="vib()">Instagram دیکھو</a>
-<a class="btn btn3" href="mailto:aqibandaqib2005@gmail.com" onclick="vib()">Gmail کرو</a>
+
+<nav>
+<h2>AQIB.</h2>
+<div>
+<button onclick="showPage('home',this)" class="active">Home</button>
+<button onclick="showPage('about',this)">About</button>
+<button onclick="showPage('projects',this)">Projects</button>
 </div>
-<div class="box">
-<h2>🧮 My Python Project - Calculator</h2>
-<input id="calc" readonly placeholder="0">
+</nav>
+
+<!-- HOME PAGE -->
+<div id="home" class="page active">
+<div class="hero">
+<img src="aqib.jpg" alt="Aqib Shabbir">
+<h1>Hi, I am <span>Aqib Shabbir</span></h1>
+<p><b>Web Developer | Student | Future Software Engineer</b></p>
+<p style="margin-top:12px">I create modern, fast and beautiful websites. I love to learn new technologies and build real projects that people can use every day.</p>
+<button class="btn" onclick="showPage('about',document.querySelectorAll('nav button')[1])">About Me →</button>
+</div>
+<div class="card">
+<h3>What I Do</h3>
+<p>✔ Website Design &nbsp; ✔ Frontend Development &nbsp; ✔ HTML / CSS / JavaScript &nbsp; ✔ Small Web Games</p>
+</div>
+</div>
+
+<!-- ABOUT PAGE -->
+<div id="about" class="page">
+<h1 style="font-size:32px">About <span style="color:#38bdf8">Me</span></h1>
+<div class="card">
+<h3>Who Am I?</h3>
+<p>Hello! My name is <b>Aqib Shabbir</b>. I am a passionate student and a beginner Web Developer from Pakistan. My dream is to become a professional Software Engineer and build big websites and apps used by people all over the world.</p>
+<p style="margin-top:10px">I started my journey with HTML, CSS and JavaScript. Now I am learning how to make complete websites, portfolios, games and useful tools. I practice every day and I try to learn something new in every project.</p>
+</div>
+<div class="card">
+<h3>My Skills</h3>
+<div class="skills">
+<span>HTML</span><span>CSS</span><span>JavaScript</span><span>Website Design</span><span>Responsive Design</span><span>GitHub</span><span>Problem Solving</span><span>Learning Fast</span>
+</div>
+</div>
+<div class="card">
+<h3>My Goals</h3>
+<ul>
+<li>Become a Full Stack Developer</li>
+<li>Learn React, Node.js and Python</li>
+<li>Build my own company / freelance career</li>
+<li>Make professional websites for clients</li>
+<li>Never stop learning</li>
+</ul>
+</div>
+<div class="card">
+<h3>My Education & Experience</h3>
+<p><b>Student</b> - Learning Web Development</p>
+<p style="margin-top:8px">I have built many practice projects like Calculator, Tic Tac Toe Game, Portfolio Websites and Landing Pages. This portfolio is one of my best projects.</p>
+</div>
+<div class="card">
+<h3>Contact Me</h3>
+<p><b>Email:</b> aqibshabbir2244@gmail.com</p>
+<p><b>Location:</b> Pakistan</p>
+<p><b>Available For:</b> Freelance Projects, Internship, Learning Work</p>
+</div>
+</div>
+
+<!-- PROJECTS PAGE -->
+<div id="projects" class="page">
+<h1 style="font-size:32px">My <span style="color:#38bdf8">Projects</span></h1>
+
+<div class="card">
+<h3>1. Smart Calculator</h3>
+<p>A beautiful and easy calculator for daily use.</p>
+<div class="game-box">
+<input id="calcInput" placeholder="0" readonly>
 <div class="calc-btns">
-<button onclick="press('7')">7</button><button onclick="press('8')">8</button><button onclick="press('9')">9</button><button onclick="press('/')">/</button>
-<button onclick="press('4')">4</button><button onclick="press('5')">5</button><button onclick="press('6')">6</button><button onclick="press('*')">x</button>
-<button onclick="press('1')">1</button><button onclick="press('2')">2</button><button onclick="press('3')">3</button><button onclick="press('-')">-</button>
-<button onclick="press('0')">0</button><button onclick="press('.')">.</button><button onclick="clearCalc()">C</button><button onclick="press('+')">+</button>
-<button onclick="calcResult()" class="eq">= برابر =</button>
+<button onclick="calcPress('7')">7</button><button onclick="calcPress('8')">8</button><button onclick="calcPress('9')">9</button><button onclick="calcPress('/')">/</button>
+<button onclick="calcPress('4')">4</button><button onclick="calcPress('5')">5</button><button onclick="calcPress('6')">6</button><button onclick="calcPress('*')">x</button>
+<button onclick="calcPress('1')">1</button><button onclick="calcPress('2')">2</button><button onclick="calcPress('3')">3</button><button onclick="calcPress('-')">-</button>
+<button onclick="calcPress('0')">0</button><button onclick="calcPress('.')">.</button><button onclick="calcClear()">C</button><button onclick="calcPress('+')">+</button>
 </div>
-<p>یہ Calculator میں نے Python Logic سے بنایا ہے۔</p>
+<button class="btn equal" style="width:100%" onclick="calcEqual()">= Calculate</button>
 </div>
-<div class="box">
-<h2>❌⭕ Tic Tac Toe Game</h2>
-<p id="turn">باری ہے: X کی</p>
-<div class="game">
-<button onclick="play(this)"></button><button onclick="play(this)"></button><button onclick="play(this)"></button>
-<button onclick="play(this)"></button><button onclick="play(this)"></button><button onclick="play(this)"></button>
-<button onclick="play(this)"></button><button onclick="play(this)"></button><button onclick="play(this)"></button>
 </div>
-<br><button onclick="resetGame();vib()" class="big-btn" style="background:#2563eb">دوبارہ کھیلو</button>
+
+<div class="card">
+<h3>2. Tic Tac Toe Game</h3>
+<p>Play with your friend. First to make 3 in a line wins!</p>
+<div class="game-box">
+<h3 id="tttStatus" style="color:#38bdf8">Player X Turn</h3>
+<div class="board" id="board"></div>
+<button class="btn" onclick="resetTTT()">Restart Game</button>
 </div>
-<div class="box">
-<h2>⚽ Goal Game - Penalty</h2>
-<p>بال پر کلک کرو اور گول کرو!</p>
-<p id="score">Score: 0 | Miss: 0</p>
-<div id="goalArea"><div id="keeper">🧤</div><div id="ball" onclick="shoot()">⚽</div></div>
-<br><button onclick="resetGoal();vib()" class="big-btn" style="background:#22c55e">دوبارہ شروع کرو</button>
 </div>
-<div class="box">
-<h2>👨‍💻 About Me</h2>
-<p>I am Muhammad Aqib, a 1st Semester BS AI student. My goal is to become a professional AI Developer. I love coding and building amazing websites and AI projects.</p>
-<p><b>Skills:</b> Python • C++ • HTML & CSS • JavaScript</p>
 </div>
+
+<footer>© 2026 Aqib Shabbir. All Rights Reserved.</footer>
+
 <script>
-function vib(){if(navigator.vibrate){navigator.vibrate(30)}}
-function press(v){vib();document.getElementById('calc').value+=v}
-function clearCalc(){vib();document.getElementById('calc').value=''}
-function calcResult(){vib();try{document.getElementById('calc').value=eval(document.getElementById('calc').value)}catch(e){document.getElementById('calc').value='Error'}}
-let turn='X';
-function play(btn){if(btn.innerText!='')return;vib();btn.innerText=turn;btn.style.color=turn=='X'?'#2563eb':'#dc2626';turn=turn=='X'?'O':'X';document.getElementById('turn').innerText='باری ہے: '+turn+' کی'}
-function resetGame(){document.querySelectorAll('.game button').forEach(b=>b.innerText='');turn='X';document.getElementById('turn').innerText='باری ہے: X کی'}
-let s=0,m=0;
-function shoot(){vib();let keeper=document.getElementById('keeper');let ball=document.getElementById('ball');let kPos=Math.random()*80;keeper.style.left=kPos+'%';let bPos=Math.random()*80;ball.style.left=bPos+'%';ball.style.bottom='140px';setTimeout(()=>{if(Math.abs(kPos-bPos)<15){m++;alert('گول کیپر نے بچا لیا! 😅')}else{s++;navigator.vibrate([50,50,50]);alert('GOOOAL! ⚽🔥')}document.getElementById('score').innerText='Score: '+s+' | Miss: '+m;ball.style.bottom='10px';ball.style.left='45%'},400)}
-function resetGoal(){s=0;m=0;document.getElementById('score').innerText='Score: 0 | Miss: 0'}
-let boxes=document.querySelectorAll('.box');
-function showBox(){boxes.forEach(b=>{if(b.getBoundingClientRect().top<window.innerHeight-50){b.classList.add('show')}})}
-window.addEventListener('scroll',showBox);showBox();
+function showPage(id,btn){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+if(btn) btn.classList.add('active');
+window.scrollTo(0,0);
+}
+function calcPress(v){document.getElementById('calcInput').value+=v}
+function calcClear(){document.getElementById('calcInput').value=''}
+function calcEqual(){try{document.getElementById('calcInput').value=eval(document.getElementById('calcInput').value)}catch(e){document.getElementById('calcInput').value='Error'}}
+let boardEl=document.getElementById('board');
+let cells=Array(9).fill('');
+let current='X';
+let gameOver=false;
+function drawBoard(){
+boardEl.innerHTML='';
+cells.forEach((c,i)=>{
+let b=document.createElement('button');
+b.textContent=c;
+b.onclick=()=>{if(cells[i]||gameOver) return; cells[i]=current; checkWin(); current=current==='X'?'O':'X'; if(!gameOver) document.getElementById('tttStatus').textContent='Player '+current+' Turn'; drawBoard();}
+boardEl.appendChild(b);
+});
+}
+function checkWin(){
+let w=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+for(let a of w){if(cells[a[0]] && cells[a[0]]===cells[a[1]] && cells[a[1]]===cells[a[2]]){document.getElementById('tttStatus').textContent='Player '+cells[a[0]]+' Wins! 🎉'; gameOver=true; return;}}
+if(!cells.includes('')){document.getElementById('tttStatus').textContent='Draw! Play Again'; gameOver=true;}
+}
+function resetTTT(){cells=Array(9).fill(''); current='X'; gameOver=false; document.getElementById('tttStatus').textContent='Player X Turn'; drawBoard();}
+drawBoard();
 </script>
 </body>
 </html>
